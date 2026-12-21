@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROSTERPATH Complete Recruiting Planner</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#172238;background:#f3f6fa;line-height:1.55}*{box-sizing:border-box}body{margin:0}.hero{background:#111d30;color:white;padding:34px 0}.wrap{max-width:980px;margin:auto;padding:22px}.hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.04;margin:10px 0}.hero p{color:#d1d9e6;max-width:720px}.eyebrow{color:#c9f36b;font-weight:800;letter-spacing:.13em;font-size:.78rem}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.tabs button,.btn{border:0;border-radius:8px;padding:11px 15px;background:#2859d6;color:white;font-weight:750;cursor:pointer}.tabs button[aria-selected=true]{background:#111d30}.btn.alt{background:#e7edf7;color:#1d3157}.panel{background:white;border:1px solid #e0e6ef;border-radius:12px;padding:22px;margin:16px 0}.panel h2{margin-top:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field label{display:block;font-weight:700;font-size:.87rem;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid #cbd4e1;border-radius:7px;font:inherit}.field textarea{min-height:90px}.field.full{grid-column:1/-1}.muted{color:#66748a;font-size:.9rem}.checklist label{display:flex;gap:9px;margin:10px 0}.checklist input{width:auto}.score{font-size:2rem;font-weight:850}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px}td,th{border-bottom:1px solid #e4e9f0;padding:9px;text-align:left}th{background:#f6f8fb}.template{background:#f5f7fb;border-radius:9px;padding:16px;white-space:pre-wrap}.hidden{display:none}.notice{border-left:4px solid #d99b22;background:#fff8e7;padding:13px;font-size:.9rem}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}footer{padding:28px 0;color:#68758a;font-size:.85rem}@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{padding:16px}}@media print{body{background:white}.hero{background:white;color:#111;padding:10px 0}.hero p{color:#333}.tabs,.actions,.no-print{display:none!important}.panel{break-inside:avoid;border:1px solid #bbb}.hidden{display:block!important}}
+</style></head>
+<body>
+<header class="hero"><div class="wrap"><div class="eyebrow">ROSTERPATH • COMPLETE TOOLKIT</div><h1>Build a recruiting process you can manage.</h1><p>A practical planning system for student-athletes and families: compare programs, prepare outreach, track conversations, and make informed decisions.</p></div></header>
+<main class="wrap">
+<div class="notice"><b>Educational resource, not a recruiting service.</b> This planner cannot guarantee a roster spot, admission, scholarship, or coach response. Rules and recruiting calendars differ by sport and governing body. Verify current information with official school and governing-body sources. Since this is a browser-only planner, records stay on this device; do not enter sensitive personal information. Export a backup.</div>
+<nav class="tabs no-print" aria-label="Planner sections">
+<button data-tab="profile" aria-selected="true">Athlete profile</button><button data-tab="compare" aria-selected="false">Compare colleges</button><button data-tab="outreach" aria-selected="false">Outreach planner</button><button data-tab="questions" aria-selected="false">Questions & checklist</button>
+</nav>
+<section id="profile" class="tab-panel">
+<div class="panel"><h2>1. Athlete profile builder</h2><p class="muted">Keep a current, factual summary ready. Share contact details only with verified school staff and with family guidance.</p><div class="grid">
+<div class="field"><label for="name">Preferred name</label><input id="name" maxlength="80"></div><div class="field"><label for="grad">Graduation year</label><input id="grad" maxlength="4" placeholder="e.g. 2028"></div>
+<div class="field"><label for="school">High school</label><input id="school" maxlength="100"></div><div class="field"><label for="city">City / state</label><input id="city" maxlength="80"></div>
+<div class="field"><label for="sport">Sport / event / position</label><input id="sport" maxlength="100"></div><div class="field"><label for="coach">School or club coach (optional)</label><input id="coach" maxlength="100"></div>
+<div class="field"><label for="gpa">GPA</label><input id="gpa" maxlength="20" placeholder="Include weighted/unweighted in notes"></div><div class="field"><label for="major">Academic interests</label><input id="major" maxlength="100"></div>
+<div class="field full"><label for="achievements">Verified athletic highlights / achievements</label><textarea id="achievements" maxlength="800" placeholder="Use accurate results, dates, and event names."></textarea></div>
+<div class="field full"><label for="video">Video or public profile link (optional)</label><input id="video" maxlength="300" placeholder="Paste a link you are comfortable sharing"></div>
+</div><div class="actions no-print"><button id="saveProfile">Save profile on this device</button><button class="btn alt" id="printProfile">Print profile</button></div><p id="profileStatus" class="muted" aria-live="polite"></p></div>
+<div class="panel"><h2>Short athlete introduction</h2><p class="muted">Use this as a starting point, then personalize it. Never include claims you cannot verify.</p><div class="template" id="introPreview">Complete your profile to generate an introduction.</div><div class="actions no-print"><button class="btn alt" id="copyIntro">Copy introduction</button></div></div>
+</section>
+<section id="compare" class="tab-panel hidden">
+<div class="panel"><h2>2. College fit comparison</h2><p class="muted">Rate each category from 1 (poor fit / unknown) to 5 (strong fit). A score is a discussion aid, not an objective verdict. Verify cost and program details with the school.</p><div class="grid">
+<div class="field"><label for="collegeName">College / program name</label><input id="collegeName" maxlength="100"></div>
+<div class="field"><label for="academic">Academic fit (1–5)</label><select id="academic"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></div>
+<div class="field"><label for="athletic">Athletic fit (1–5)</label><select id="athletic"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></div>
+<div class="field"><label for="cost">Affordability (1–5)</label><select id="cost"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></div>
+<div class="field"><label for="location">Location / campus fit (1–5)</label><select id="location"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></div>
+<div class="field"><label for="support">Student support / environment (1–5)</label><select id="support"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></div>
+<div class="field full"><label for="compareNotes">Questions / facts to verify</label><textarea id="compareNotes" maxlength="500"></textarea></div>
+</div><div class="actions no-print"><button id="addCollege">Add to comparison</button></div><p class="muted">Total possible score: 25. Do not use the score alone to make a college decision.</p><div class="tablewrap"><table><thead><tr><th>College</th><th>Academics</th><th>Athletics</th><th>Cost</th><th>Location</th><th>Support</th><th>Total</th><th></th></tr></thead><tbody id="collegeRows"></tbody></table></div><p id="collegeEmpty" class="muted">No colleges scored yet.</p></div>
+</section>
+<section id="outreach" class="tab-panel hidden">
+<div class="panel"><h2>3. Coach outreach planner</h2><p class="muted">Research the official athletics website and confirm the correct contact. Recruiting communication rules vary. Ask a parent/guardian or coach to review messages when helpful.</p>
+<div class="grid"><div class="field"><label for="coachName">Coach name</label><input id="coachName" maxlength="100"></div><div class="field"><label for="targetCollege">College / program</label><input id="targetCollege" maxlength="100"></div><div class="field"><label for="coachEmail">Official email (optional)</label><input id="coachEmail" maxlength="160"></div><div class="field"><label for="outreachDate">Date contacted</label><input id="outreachDate" type="date"></div><div class="field"><label for="followDate">Suggested follow-up date</label><input id="followDate" type="date"></div><div class="field"><label for="stage">Status</label><select id="stage"><option>Researching contact</option><option>Ready to send</option><option>Message sent</option><option>Reply received</option><option>Follow-up needed</option><option>Conversation active</option></select></div><div class="field full"><label for="outreachNotes">Notes / next action</label><textarea id="outreachNotes" maxlength="500"></textarea></div></div><div class="actions no-print"><button id="addOutreach">Save outreach record</button></div><div class="tablewrap"><table><thead><tr><th>Coach / college</th><th>Contacted</th><th>Follow-up</th><th>Status</th><th>Next action</th><th></th></tr></thead><tbody id="outreachRows"></tbody></table></div><p id="outreachEmpty" class="muted">No outreach records yet.</p></div>
+<div class="panel"><h2>Message framework: first introduction</h2><div class="template" id="emailPreview">Subject: Prospective Student-Athlete — [Your Name], Class of [Year]
+
+Coach [Last Name],
+
+My name is [Your Name], and I am a [graduation year] student-athlete at [High School] in [City, State]. I am interested in learning more about [College] and your program.
+
+A little about me:
+• Sport / event / position: [Details]
+• Academic interests: [Details]
+• Verified athletic highlights: [Brief details]
+• Video / profile: [Link]
+
+I would appreciate learning what your program looks for in prospective student-athletes and what steps you recommend I take.
+
+Thank you for your time,
+[Your Name]</div><div class="actions no-print"><button class="btn alt" id="copyEmail">Copy framework</button></div></div>
+<div class="panel"><h2>Polite follow-up framework</h2><div class="template">Subject: Following up — [Your Name], Class of [Year]
+
+Coach [Last Name],
+
+I wanted to follow up on my earlier message and reiterate my interest in [College / program]. If there is a better time or process for prospective student-athletes to connect with your staff, I would appreciate your guidance.
+
+Thank you,
+[Your Name]</div></div>
+</section>
+<section id="questions" class="tab-panel hidden">
+<div class="panel"><h2>4. Questions to ask each college</h2><div class="checklist">
+<label><input type="checkbox"> What academic programs match my interests?</label>
+<label><input type="checkbox"> What does the recruiting timeline look like for my graduation year and sport?</label>
+<label><input type="checkbox"> What information or video would be useful to your staff?</label>
+<label><input type="checkbox"> What are the admissions requirements and important deadlines?</label>
+<label><input type="checkbox"> Where can I find official eligibility requirements?</label>
+<label><input type="checkbox"> What is the full estimated cost of attendance?</label>
+<label><input type="checkbox"> Which scholarships or financial-aid options may be available, and who confirms eligibility?</label>
+<label><input type="checkbox"> What academic advising, tutoring, and athlete support services are available?</label>
+<label><input type="checkbox"> What should I do next, and when would it be appropriate to follow up?</label>
+</div></div>
+<div class="panel"><h2>Family review checklist</h2><div class="checklist">
+<label><input type="checkbox"> Review the school list and academic fit together.</label>
+<label><input type="checkbox"> Verify all coach contacts through official college websites.</label>
+<label><input type="checkbox"> Check current recruiting rules and communication periods.</label>
+<label><input type="checkbox"> Confirm costs, scholarship terms, and financial aid directly with the school.</label>
+<label><input type="checkbox"> Review travel, camp, and visit costs before committing.</label>
+<label><input type="checkbox"> Read agreements carefully and ask questions before signing.</label>
+<label><input type="checkbox"> Keep copies of important messages and documents.</label>
+</div></div>
+<div class="panel"><h2>Simple weekly routine</h2><ol><li>Choose one or two programs to research carefully.</li><li>Verify academic, athletic, and cost information using official sources.</li><li>Complete one useful recruiting task: update a profile, organize video, or prepare a personalized message.</li><li>Update your tracker immediately after any contact.</li><li>Review upcoming follow-ups with your family or coach.</li></ol></div>
+</section>
+<section class="panel"><h2>Save, export, and print</h2><p class="muted">The profile, college comparison, and outreach log are saved locally in this browser. Checklist ticks are not saved. Export a CSV backup before changing devices or clearing browser data.</p><div class="actions no-print"><button id="export">Export CSV backup</button><button class="btn alt" id="printAll">Print planner</button><button class="btn alt" id="clearAll">Clear saved planner data</button></div><p id="saveStatus" class="muted" aria-live="polite"></p></section>
+<footer>© ROSTERPATH • Independent educational resource. Not affiliated with the NCAA, NAIA, NJCAA, or any college. Verify current rules and requirements with official sources.</footer>
+</main>
+<script>
+const KEY='rosterpath-complete-planner-v1';let state={profile:{},colleges:[],outreach:[]};try{state=Object.assign(state,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const $=id=>document.getElementById(id),fields=['name','grad','school','city','sport','coach','gpa','major','achievements','video'];
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));$('saveStatus').textContent='Saved on this device.';render()}
+function render(){ $('collegeRows').innerHTML=state.colleges.map((c,i)=>'<tr><td>'+esc(c.name)+'</td>'+c.scores.map(n=>'<td>'+n+'</td>').join('')+'<td><b>'+c.total+'</b></td><td><button data-del-college="'+i+'">Delete</button></td></tr>').join('');$('collegeEmpty').hidden=state.colleges.length>0;
+$('outreachRows').innerHTML=state.outreach.map((o,i)=>'<tr><td>'+esc(o.coach)+'<br>'+esc(o.college)+'</td><td>'+esc(o.date||'—')+'</td><td>'+esc(o.follow||'—')+'</td><td>'+esc(o.status)+'</td><td>'+esc(o.notes)+'</td><td><button data-del-outreach="'+i+'">Delete</button></td></tr>').join('');$('outreachEmpty').hidden=state.outreach.length>0;
+fields.forEach(f=>{if(document.activeElement!==$(f)&&state.profile[f]!==undefined)$(f).value=state.profile[f]});
+$('introPreview').textContent='My name is '+(state.profile.name||'[Your Name]')+', and I am a '+(state.profile.grad||'[graduation year]')+' student-athlete at '+(state.profile.school||'[High School]')+' in '+(state.profile.city||'[City, State]')+'. I compete in '+(state.profile.sport||'[Sport / event]')+' and am interested in '+(state.profile.major||'[academic interests]')+'.\n\nVerified highlights: '+(state.profile.achievements||'[Brief verified details]')+'\nProfile/video: '+(state.profile.video||'[Link]')+'.'}
+function csv(rows){return rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n')}
+$('saveProfile').onclick=()=>{fields.forEach(f=>state.profile[f]=$(f).value.trim());save();$('profileStatus').textContent='Profile saved.'};
+$('printProfile').onclick=()=>window.print();
+$('addCollege').onclick=()=>{const name=$('collegeName').value.trim();if(!name){alert('Enter a college name first.');return}const scores=['academic','athletic','cost','location','support'].map(id=>Number($(id).value));state.colleges.push({name,scores,total:scores.reduce((a,b)=>a+b,0),notes:$('compareNotes').value.trim()});$('collegeName').value='';$('compareNotes').value='';save()};
+$('addOutreach').onclick=()=>{const college=$('targetCollege').value.trim();if(!college){alert('Enter a college name first.');return}state.outreach.push({coach:$('coachName').value.trim(),college,email:$('coachEmail').value.trim(),date:$('outreachDate').value,follow:$('followDate').value,status:$('stage').value,notes:$('outreachNotes').value.trim()});['coachName','targetCollege','coachEmail','outreachDate','followDate','outreachNotes'].forEach(id=>$(id).value='');save()};
+document.addEventListener('click',e=>{if(e.target.dataset.delCollege!==undefined){state.colleges.splice(+e.target.dataset.delCollege,1);save()}if(e.target.dataset.delOutreach!==undefined){state.outreach.splice(+e.target.dataset.delOutreach,1);save()}});
+$('export').onclick=()=>{const rows=[['Type','Name / College','Graduation year','School','City','Sport','Coach','GPA','Major','Scores','Total','Date','Follow-up','Status','Notes / highlights','Link'],['Profile',state.profile.name,state.profile.grad,state.profile.school,state.profile.city,state.profile.sport,state.profile.coach,state.profile.gpa,state.profile.major,'','','','','',state.profile.achievements,state.profile.video],...state.colleges.map(c=>['College',c.name,'','','','','','','',c.scores.join('/'),c.total,'','','',c.notes,'']),...state.outreach.map(o=>['Outreach',o.college,'','','','',o.coach,'','','','',''+o.date,o.follow,o.status,o.notes,''])];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv(rows)],{type:'text/csv'}));a.download='rosterpath-complete-planner.csv';a.click();URL.revokeObjectURL(a.href)};
+$('printAll').onclick=()=>window.print();$('clearAll').onclick=()=>{if(confirm('Clear all saved planner data from this browser? Export a backup first if needed.')){state={profile:{},colleges:[],outreach:[]};localStorage.removeItem(KEY);render();$('saveStatus').textContent='Saved data cleared.'}};
+$('copyIntro').onclick=()=>navigator.clipboard?.writeText($('introPreview').textContent).then(()=>$('profileStatus').textContent='Introduction copied.').catch(()=>alert('Copy is not available here; select the text and copy it.'));
+$('copyEmail').onclick=()=>navigator.clipboard?.writeText($('emailPreview').textContent).then(()=>alert('Framework copied.')).catch(()=>alert('Copy is not available here; select the text and copy it.'));
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.tab))});
+render();
+</script></body></html>
