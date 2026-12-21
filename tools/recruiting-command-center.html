@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROSTERPATH Recruiting Command Center</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#152033;background:#f4f6fa}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1100px;margin:auto;padding:24px}.top{background:#111d30;color:white;padding:28px 0}.top h1{margin:0;font-size:clamp(1.8rem,5vw,3rem)}.top p{color:#d1d9e6;margin-bottom:0}.panel{background:white;border:1px solid #e0e5ed;border-radius:12px;padding:20px;margin:20px 0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}label{display:block;font-size:.85rem;font-weight:700;margin-bottom:5px}.field{flex:1;min-width:160px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd3df;border-radius:7px;font:inherit;background:white}button,.button{border:0;border-radius:7px;padding:11px 15px;background:#2859d6;color:white;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}button.secondary{background:#e9eef8;color:#1b315b}button.danger{background:#9e2f3c}.muted{color:#66748a;font-size:.9rem}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#f0f4fb;border-radius:9px;padding:15px}.stat b{display:block;font-size:1.8rem}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:11px;border-bottom:1px solid #e5e9f0;font-size:.9rem}th{background:#f6f8fb}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.empty{padding:22px;text-align:center;color:#66748a}.notice{background:#fff8e7;border-left:4px solid #d99b22;padding:13px;font-size:.9rem}@media(max-width:600px){.wrap{padding:16px}.stats{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<header class="top"><div class="wrap"><div style="font-weight:900;letter-spacing:.14em">ROSTERPATH</div><h1>Recruiting Command Center</h1><p>A simple place to organize college research and coach outreach.</p></div></header>
+<main class="wrap">
+<div class="notice"><b>Your data stays in this browser.</b> This starter tool saves entries on this device only. It does not send information to ROSTERPATH or any college. Export a backup regularly, and avoid entering private or sensitive information.</div>
+<section class="panel"><h2>At a glance</h2><div class="stats"><div class="stat"><b id="schoolCount">0</b><span>Programs researched</span></div><div class="stat"><b id="contactCount">0</b><span>Coach contacts logged</span></div><div class="stat"><b id="followCount">0</b><span>Follow-ups due</span></div></div></section>
+<section class="panel"><h2>Add a college or program</h2><form id="schoolForm"><div class="row">
+<div class="field"><label for="school">College / program *</label><input id="school" required maxlength="100" placeholder="College name"></div>
+<div class="field"><label for="division">Division / level</label><select id="division"><option value="">Select</option><option>NCAA D1</option><option>NCAA D2</option><option>NCAA D3</option><option>NAIA</option><option>NJCAA</option><option>Other</option></select></div>
+<div class="field"><label for="major">Academic interest</label><input id="major" maxlength="80" placeholder="Major or program"></div>
+<div class="field"><label for="fit">Research status</label><select id="fit"><option>To research</option><option>Researching</option><option>Contacted</option><option>Reply received</option><option>Visit / camp planned</option><option>Not a current fit</option></select></div>
+</div><div class="actions"><button>Add program</button></div></form></section>
+<section class="panel"><h2>Program tracker</h2><div class="table-wrap"><table><thead><tr><th>Program</th><th>Level</th><th>Academic interest</th><th>Status</th><th></th></tr></thead><tbody id="schools"></tbody></table></div><div id="schoolEmpty" class="empty">No programs added yet.</div></section>
+<section class="panel"><h2>Log a coach contact</h2><form id="contactForm"><div class="row">
+<div class="field"><label for="contactSchool">College / program *</label><input id="contactSchool" required maxlength="100" placeholder="College name"></div>
+<div class="field"><label for="coach">Coach name</label><input id="coach" maxlength="100" placeholder="Coach name"></div>
+<div class="field"><label for="method">Contact method</label><select id="method"><option>Email</option><option>Phone</option><option>Social media</option><option>In person</option><option>Camp / clinic</option></select></div>
+<div class="field"><label for="date">Date contacted *</label><input id="date" type="date" required></div>
+<div class="field"><label for="nextDate">Follow-up date</label><input id="nextDate" type="date"></div>
+</div><div class="row" style="margin-top:12px"><div class="field"><label for="notes">Notes (no sensitive details)</label><input id="notes" maxlength="240" placeholder="What did you send or discuss?"></div><button>Save contact</button></div></form></section>
+<section class="panel"><h2>Outreach history</h2><div class="table-wrap"><table><thead><tr><th>College</th><th>Coach</th><th>Method</th><th>Contacted</th><th>Follow-up</th><th>Notes</th><th></th></tr></thead><tbody id="contacts"></tbody></table></div><div id="contactEmpty" class="empty">No coach contacts logged yet.</div></section>
+<section class="panel"><h2>Backup your work</h2><p class="muted">Export your records as a CSV file you can open in a spreadsheet. This tool does not sync across devices.</p><div class="actions"><button id="export">Export CSV backup</button><button class="secondary" id="print">Print this page</button><button class="danger" id="clear">Clear all saved data</button></div></section>
+<p class="muted">ROSTERPATH is an independent educational resource. It is not affiliated with the NCAA, NAIA, NJCAA, or any college. Recruiting rules, eligibility, deadlines, and scholarship information can change; verify details directly with schools and governing organizations. No roster spot, scholarship, or recruiting outcome is guaranteed.</p>
+<p><a href="../index.html">← Back to ROSTERPATH home</a></p>
+</main>
+<script>
+const KEY='rosterpath-command-center-v1';
+let data={schools:[],contacts:[]};
+try{data=JSON.parse(localStorage.getItem(KEY))||data}catch(e){}
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+$('schoolCount').textContent=data.schools.length;$('contactCount').textContent=data.contacts.length;
+const today=new Date().toISOString().slice(0,10);
+$('followCount').textContent=data.contacts.filter(c=>c.nextDate&&c.nextDate<=today).length;
+$('schools').innerHTML=data.schools.map((s,i)=>'<tr><td>'+esc(s.school)+'</td><td>'+esc(s.division)+'</td><td>'+esc(s.major)+'</td><td>'+esc(s.fit)+'</td><td><button class="danger" data-school="'+i+'">Delete</button></td></tr>').join('');
+$('contacts').innerHTML=data.contacts.map((c,i)=>'<tr><td>'+esc(c.school)+'</td><td>'+esc(c.coach)+'</td><td>'+esc(c.method)+'</td><td>'+esc(c.date)+'</td><td>'+esc(c.nextDate||'—')+'</td><td>'+esc(c.notes)+'</td><td><button class="danger" data-contact="'+i+'">Delete</button></td></tr>').join('');
+$('schoolEmpty').hidden=data.schools.length>0;$('contactEmpty').hidden=data.contacts.length>0;
+}
+$('schoolForm').addEventListener('submit',e=>{e.preventDefault();data.schools.push({school:$('school').value.trim(),division:$('division').value,major:$('major').value.trim(),fit:$('fit').value});e.target.reset();save()});
+$('contactForm').addEventListener('submit',e=>{e.preventDefault();data.contacts.push({school:$('contactSchool').value.trim(),coach:$('coach').value.trim(),method:$('method').value,date:$('date').value,nextDate:$('nextDate').value,notes:$('notes').value.trim()});e.target.reset();save()});
+document.addEventListener('click',e=>{if(e.target.dataset.school!==undefined){data.schools.splice(Number(e.target.dataset.school),1);save()}if(e.target.dataset.contact!==undefined){data.contacts.splice(Number(e.target.dataset.contact),1);save()}});
+$('export').addEventListener('click',()=>{const rows=[['Type','College','Coach','Level','Academic interest','Status','Method','Date contacted','Follow-up date','Notes'],...data.schools.map(s=>['Program',s.school,'',s.division,s.major,s.fit,'','','','']),...data.contacts.map(c=>['Contact',c.school,c.coach,'','','',c.method,c.date,c.nextDate,c.notes])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='rosterpath-recruiting-backup.csv';a.click();URL.revokeObjectURL(a.href)});
+$('print').addEventListener('click',()=>window.print());
+$('clear').addEventListener('click',()=>{if(confirm('Delete all ROSTERPATH records saved in this browser? Export a backup first if you need one.')){data={schools:[],contacts:[]};save()}});
+render();
+</script></body></html>
